@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="logo.jpeg">
+   
+    
+    <style>
+        
+       :root {
+    --primary-blue: #007BFF;
+    --primary-red: #DC3545;
+    --dark-blue: #0056b3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    height: 50px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-red);
+}
+
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+}
+
+.menu-icon .bar {
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-blue);
+    transition: all 0.3s ease-in-out;
+}
+
+.mobile-menu {
+    position: fixed;
+    
+    top: 1;
+    left: 0;
+    width: 70%;
+    height: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    overflow: hidden;
+    transition: height 0.5s ease-in-out;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.mobile-menu.active {
+    height: 90%;
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-nav-links {
+    list-style: none;
+    text-align: center;
+}
+
+.mobile-nav-links li {
+    margin: 2rem 0;
+}
+
+.mobile-nav-links a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.hero-section {
+    background-color: var(--primary-blue);
+    color: white;
+    text-align: center;
+    padding: 10rem 2rem;
+    position: relative;
+    overflow: hidden;
+    animation: background-pulse 5s infinite alternate;
+}
+
+@keyframes background-pulse {
+    0% { background-color: var(--primary-blue); }
+    100% { background-color: var(--dark-blue); }
+}
+
+.animated-text {
+    font-size: 3rem;
+    font-weight: bold;
+    animation: text-pop 1s ease-in-out;
+}
+
+@keyframes text-pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.content-section {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.animated-element {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animated-element.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.footer {
+    background-color: #222;
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.social-media-icons {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+}
+
+.social-media-icons .icon img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.social-media-icons .icon img:hover {
+    transform: scale(1.2);
+}
+
+.footer-sections {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    text-align: left;
+    margin-top: 1rem;
+}
+
+.footer-links, .footer-contact {
+    margin: 1rem;
+}
+
+.footer-links h4, .footer-contact h4 {
+    border-bottom: 2px solid var(--primary-red);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #ccc;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary-red);
+}
+
+.copyright {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+@media (max-width: 768px) {
+    .main-nav {
+        display: none;
+    }
+
+    .menu-icon {
+        display: flex;
+    }
+}
+  
+  /* Basic styling for the student-life section */
+.student-life {
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.content-box {
+  flex: 2;
+  min-width: 300px;
+}
+
+.image-box {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+}
+
+.responsive-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  font-size: 2.5em;
+  color: #005a87; /* A professional blue color */
+  border-bottom: 3px solid #005a87;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.section-item {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-size: 1.8em;
+  color: #007bff; /* A lighter, friendly blue */
+  margin-bottom: 10px;
+}
+
+.bullet-list {
+  list-style-type: none; /* Removes default bullet points */
+  padding-left: 0;
+}
+
+.bullet-list li {
+  margin-bottom: 10px;
+  padding-left: 25px; /* Creates space for custom bullet */
+  position: relative;
+}
+
+.bullet-list li::before {
+  content: '•'; /* Custom bullet point */
+  color: #007bff;
+  font-size: 1.5em;
+  position: absolute;
+  left: 0;
+  top: -5px;
+}
+
+/* Optional: Add a subtle hover effect */
+.bullet-list li:hover {
+  color: #005a87;
+  transition: color 0.3s ease;
+}
+
+/* Media queries for responsiveness on smaller screens */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+}
+  .motto-text{
+  font-family: 'Georgia', serif;
+  font-size: 1em;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px #cccccc;
+  text-align: center;
+}
+
+    </style>
+    <title>King Solomon's College</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="logo.jpeg" alt="School Logo">
+        </div>
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="school-life.html">School Life</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+            </ul>
+        </nav>
+        <div class="menu-icon" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="home.html" onclick="toggleMenu()">Home</a></li>
+            <li><a href="academics.html" onclick="toggleMenu()">Academics</a></li>
+            <li><a href="admissions.html" onclick="toggleMenu()">Admissions</a></li>
+            <li><a href="gallery.html" onclick="toggleMenu()">Gallery</a></li>
+            <li><a href="school-life.html" onclick="toggleMenu()">School Life</a></li>
+            <li><a href="contact-us.html" onclick="toggleMenu()">Contact Us</a></li>
+            <li><a href="about-us.html" onclick="toggleMenu()">About Us</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="animated-text">King Solomon's 
+                College-Kyatega
+                </h1>
+                
+              <div class="motto-section">
+        <p class="motto-text">"Give education a chance"</p>
+    </div>
+ 
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2 class="animated-element">Welcome to Our School</h2>
+            <p class="animated-element">A place of learning and growth...</p>
+        </section>
+        
+        <section class="student-life">
+  <div class="container">
+    <div class="content-box">
+      <h2>Student Life</h2>
+
+      <div class="section-item">
+        <h3 class="section-title">⚽ Sports and Recreation</h3>
+        <p>Whether you're a seasoned athlete or just looking to have some fun, there's a place for you in our vibrant sports scene. Our university offers a range of options to suit every interest and skill level.</p>
+        <ul class="bullet-list">
+          <li><strong>Varsity Sports:</strong> Compete at the highest level as part of our official university teams. We have programs in [list 3-4 specific varsity sports, e.g., soccer, basketball, swimming].</li>
+          <li><strong>Club Sports:</strong> For those who want a more competitive experience without the full commitment of a varsity team, our student-run club sports are a perfect fit. Teams like the [e.g., Ultimate Frisbee Club, Rugby Club] travel and compete against other schools.</li>
+          <li><strong>Intramurals:</strong> The heart of our campus sports, intramurals are a fun way to get active and socialize with friends. You can create your own team with classmates or join a team from your residence hall. We offer leagues in a wide variety of activities, from traditional sports like flag football and volleyball to more unique options like dodgeball and esports.</li>
+        </ul>
+      </div>
+
+      <div class="section-item">
+        <h3 class="section-title">🎉 Entertainment and Events</h3>
+        <p>Our campus is a hub of activity, with student-led organizations constantly planning and hosting events to keep the community engaged. There's always something to do, whether you're looking for a relaxing night out or an exciting new experience.</p>
+        <ul class="bullet-list">
+          <li><strong>Live Performances:</strong> From student-run theater productions and improv comedy shows to concerts featuring local bands and visiting artists, our stages are always busy.</li>
+          <li><strong>Campus-Wide Events:</strong> Our student entertainment committee works hard to organize major campus events throughout the year. Look out for outdoor movie nights, themed trivia competitions, cultural festivals, and our annual fall concert.</li>
+          <li><strong>Clubs and Organizations:</strong> Dive into a hobby or discover a new passion by joining one of our many clubs. We have groups dedicated to everything from film and photography to dance, spoken word poetry, and gaming.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="image-box">
+      <img src="student-life-image.jpg" alt="Students playing a casual game of frisbee on a college lawn." class="responsive-image">
+    </div>
+  </div>
+</section>
+        
+    </main>
+
+    <footer class="footer">
+        <div class="social-media-icons">
+            <a href="#" class="icon facebook"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" alt="Facebook"></a>
+            <a href="#" class="icon whatsapp"><img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="WhatsApp"></a>
+            <a href="#" class="icon tiktok"><img src="https://img.icons8.com/color/48/000000/tiktok--v1.png" alt="TikTok"></a>
+        </div>
+        <div class="footer-sections">
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="contact-us.html">Contact Us</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <p>Email: kingsolomoncollege-kyatega@gmail.com</p>
+                <p>Tel: 0775312126 / 0706236519</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 King Solomon's College. All Rights Reserved.
+        </div>
+    </footer>
+    <script>
+       document.addEventListener('DOMContentLoaded', () => {
+    // Scroll animation functionality
+    const animatedElements = document.querySelectorAll('.animated-element');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            } else {
+                // Optional: To reset animation on scroll back up
+                // entry.target.classList.remove('visible');
+            }
+        });
+    }, {
+        threshold: 0.5 // Trigger when 50% of the element is visible
+    });
+
+    animatedElements.forEach(element => {
+        observer.observe(element);
+    });
+});
+
+// Mobile menu functionality
+function toggleMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenu.classList.toggle('active');
+}
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - King Solomon's College</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="icon" href="logo.jpeg">
+   
+    <style>
+        :root {
+    --primary-blue: #007BFF;
+    --primary-red: #DC3545;
+    --dark-blue: #0056b3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    height: 50px;
+}
+
+.main-nav {
+    display: none; /* Hidden on mobile by default */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-red);
+}
+
+.menu-icon {
+    display: flex; /* Shown on mobile by default */
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+}
+
+.menu-icon .bar {
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-blue);
+    transition: all 0.3s ease-in-out;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 0;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    overflow: hidden;
+    transition: height 0.5s ease-in-out;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.mobile-menu.active {
+    height: 100%;
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-nav-links {
+    list-style: none;
+    text-align: center;
+}
+
+.mobile-nav-links li {
+    margin: 2rem 0;
+}
+
+.mobile-nav-links a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-size: 1 rem;
+    font-weight: bold;
+}
+
+.hero-section {
+    background-color: var(--primary-blue);
+    color: white;
+    text-align: center;
+    padding: 10rem 2rem;
+    position: relative;
+    overflow: hidden;
+    animation: background-pulse 5s infinite alternate;
+}
+
+@keyframes background-pulse {
+    0% { background-color: var(--primary-blue); }
+    100% { background-color: var(--dark-blue); }
+}
+
+.animated-text {
+    font-size: 3rem;
+    font-weight: bold;
+    animation: text-pop 1s ease-in-out;
+}
+
+@keyframes text-pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.content-section {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.animated-element {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animated-element.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.contact-info, .location-info {
+    margin: 2rem auto;
+    max-width: 600px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.map-container {
+    margin-top: 2rem;
+}
+
+.map-container img {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    border: 2px solid var(--primary-blue);
+    border-radius: 8px;
+}
+
+.footer {
+    background-color: #222;
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.social-media-icons {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+}
+
+.social-media-icons .icon img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.social-media-icons .icon img:hover {
+    transform: scale(1.2);
+}
+
+.footer-sections {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    text-align: left;
+    margin-top: 1rem;
+}
+
+.footer-links, .footer-contact {
+    margin: 1rem;
+}
+
+.footer-links h4, .footer-contact h4 {
+    border-bottom: 2px solid var(--primary-red);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #ccc;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary-red);
+}
+
+.copyright {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* Media query for larger screens */
+@media (min-width: 768px) {
+    .main-nav {
+        display: block;
+    }
+    .menu-icon {
+        display: none;
+    }
+}
+/* This is the CSS for the animated motto */
+        
+        .motto-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 20vh; /* This makes the section take up the full screen height */
+            
+            font-family: 'Playfair Display', serif; /* The stylish font */
+        }
+        
+        .motto-text {
+            color: #333; /* Dark gray text color */
+            font-size: 1em;
+            font-weight: 700;
+            overflow: hidden; /* Hides the text until the animation reveals it */
+            white-space: nowrap; /* Prevents the text from wrapping */
+            border-right: 0.1em solid; /* The initial "cursor" */
+            width: 0; /* Starts with zero width to hide the text */
+            animation: 
+                typing 3s steps(24) forwards,
+                blinking 0.8s infinite;
+        }
+        
+        /* The animation for the typing effect */
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 24ch; } /* The width of the motto in characters */
+        }
+        
+        /* The animation for the blinking cursor */
+        @keyframes blinking {
+            50% { border-color: transparent; }
+        }
+        
+        .motto-text{
+  font-family: 'Georgia', serif;
+  font-size: 1em;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px #cccccc;
+  text-align: center;
+}
+
+        
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="Logo.jpeg" alt="School Logo">
+        </div>
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="school-life.html">School Life</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+            </ul>
+        </nav>
+        <div class="menu-icon" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="home.html" onclick="toggleMenu()">Home</a></li>
+            <li><a href="academics.html" onclick="toggleMenu()">Academics</a></li>
+            <li><a href="admissions.html" onclick="toggleMenu()">Admissions</a></li>
+            <li><a href="gallery.html" onclick="toggleMenu()">Gallery</a></li>
+            <li><a href="school-life.html" onclick="toggleMenu()">School Life</a></li>
+            <li><a href="contact-us.html" onclick="toggleMenu()">Contact Us</a></li>
+            <li><a href="about-us.html" onclick="toggleMenu()">About Us</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="animated-text">King Solomon's College-Kyatega</h1>
+            </div>
+            
+            <div class="motto-section">
+        <p class="motto-text">"Give education a chance"</p>
+    </div>
+
+        </section>
+
+        <section class="content-section">
+            <h2 class="animated-element">Contact Information</h2>
+            <div class="contact-info animated-element">
+                <p><strong>Email:</strong> kingsolomoncollege-kyatega@gmail.com</p>
+                <p><strong>Tel:</strong> 0775312126 / 0706236519</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2 class="animated-element">Our Location</h2>
+            <div class="location-info animated-element">
+                <p>King Solomon's College is located in Kyegegwa district, Kyatega village, along the Fort Portal-Kampala highway.</p>
+                <div class="map-container">
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="social-media-icons">
+            <a href="#" class="icon facebook"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" alt="Facebook"></a>
+            <a href="#" class="icon whatsapp"><img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="WhatsApp"></a>
+            <a href="#" class="icon tiktok"><img src="https://img.icons8.com/color/48/000000/tiktok--v1.png" alt="TikTok"></a>
+        </div>
+        <div class="footer-sections">
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="contact-us.html">Contact Us</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <p>Email: kingsolomoncollege-kyatega@gmail.com</p>
+                <p>Tel: 0775312126 / 0706236519</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 King Solomon's College. All Rights Reserved.
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    // Scroll animation functionality
+    const animatedElements = document.querySelectorAll('.animated-element');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            } else {
+                // Optional: To reset animation on scroll back up
+                // entry.target.classList.remove('visible');
+            }
+        });
+    }, {
+        threshold: 0.5 // Trigger when 50% of the element is visible
+    });
+
+    animatedElements.forEach(element => {
+        observer.observe(element);
+    });
+});
+
+// Mobile menu functionality
+function toggleMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenu.classList.toggle('active');
+}
+        
+    </script>
+</body>
+</html>

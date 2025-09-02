@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics - King Solomon's College Kyatega</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" href="logo.jpeg">
+   
+    <style>
+        
+       /* General Body and HTML Reset */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #333;
+    background-color: #f4f4f4;
+    line-height: 1.6;
+}
+
+/* Base Colors */
+:root {
+    --blue-color: #0000ff;
+    --red-color: #ff0000;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    height: 50px;
+}
+
+.main-nav {
+    display: none; /* Hidden on mobile by default */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-red);
+}
+
+.menu-icon {
+    display: flex; /* Shown on mobile by default */
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+}
+
+.menu-icon .bar {
+    width: 100%;
+    height: 3px;
+    background-color: blue;
+    transition: all 0.3s ease-in-out;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height:0%;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    overflow: hidden;
+    transition: height 0.5s ease-in-out;
+    opacity: 0;
+    visibility: hidden;
+    padding:,5px;
+}
+
+.mobile-menu.active {
+    height:100%;
+    margin-top:10px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-nav-links {
+    list-style: none;
+    text-align: center;
+}
+
+.mobile-nav-links li {
+    margin: 2rem 0;
+}
+
+.mobile-nav-links a {
+    text-decoration: none;
+    color: blue;
+    font-size:1 rem;
+    font-weight: bold;
+}
+
+/* General Sections */
+section {
+    padding: 50px 5%;
+    margin: 20px 0;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--red-color);
+}
+
+.academics-intro {
+    background-color: #fff;
+    padding: 50px 5%;
+}
+
+.project-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.project-item {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 350px;
+    text-align: left;
+}
+
+.project-item h3 {
+    color: var(--blue-color);
+    border-bottom: 2px solid var(--red-color);
+    padding-bottom: 10px;
+}
+
+.chart-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+/* Animations */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer */
+.footer {
+    background-color: #333;
+    color: #fff;
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links, .footer-contact {
+    flex: 1;
+    min-width: 250px;
+    text-align: left;
+}
+
+.footer-links h4, .footer-contact h4 {
+    color: var(--red-color);
+    border-bottom: 2px solid var(--blue-color);
+    padding-bottom: 10px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #fff;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--red-color);
+}
+
+.copyright {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+}
+
+/* Fixed Social Media Icons */
+.social-media-fixed {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-media-fixed a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.2rem;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.social-media-fixed a:hover {
+    transform: scale(1.1);
+}
+
+.facebook { background-color: #3b5998; }
+.whatsapp { background-color: #25d366; }
+.tiktok { background-color: #000; }
+
+/* Responsive Media Queries */
+@media (max-width: 768px) {
+    .desktop-menu {
+        display: none;
+    }
+    .mobile-menu-icon {
+        display: block;
+    }
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    .footer-links, .footer-contact {
+        text-align: center;
+    }
+}
+
+/* This is the CSS for the animated motto */
+        
+        .motto-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 20vh; /* This makes the section take up the full screen height */
+            
+            font-family: 'Playfair Display', serif; /* The stylish font */
+        }
+        
+        .motto-text {
+            color: #333; /* Dark gray text color */
+            font-size: 1em;
+            font-weight: 700;
+            overflow: hidden; /* Hides the text until the animation reveals it */
+            white-space: nowrap; /* Prevents the text from wrapping */
+            border-right: 0.1em solid; /* The initial "cursor" */
+            width: 0; /* Starts with zero width to hide the text */
+            animation: 
+                typing 3s steps(24) forwards,
+                blinking 0.8s infinite;
+        }
+        
+        /* The animation for the typing effect */
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 24ch; } /* The width of the motto in characters */
+        }
+        
+        /* The animation for the blinking cursor */
+        @keyframes blinking {
+            50% { border-color: transparent; }
+        }
+        
+        .motto-text{
+  font-family: 'Georgia', serif;
+  font-size: 1em;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px #cccccc;
+  text-align: center;
+}
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="Logo.jpeg" alt="School Logo">
+        </div>
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="school-life.html">School Life</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+            </ul>
+        </nav>
+        <div class="menu-icon" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="home.html" onclick="toggleMenu()">Home</a></li>
+            <li><a href="academics.html" onclick="toggleMenu()">Academics</a></li>
+            <li><a href="admissions.html" onclick="toggleMenu()">Admissions</a></li>
+            <li><a href="gallery.html" onclick="toggleMenu()">Gallery</a></li>
+            <li><a href="school-life.html" onclick="toggleMenu()">School Life</a></li>
+            <li><a href="contact-us.html" onclick="toggleMenu()">Contact Us</a></li>
+            <li><a href="about-us.html" onclick="toggleMenu()">About Us</a></li>
+        </ul>
+    </div>
+    <main>
+        <section class="academics-intro">
+            <h2 class="animate-on-scroll">Our Academic Excellence</h2>
+            <p class="animate-on-scroll">At King Solomon's College, we are committed to providing a dynamic and rigorous academic environment. Our curriculum is designed to prepare students not just for exams, but for life. We are excited to introduce our new, modern curriculum that emphasizes practical skills and critical thinking.</p>
+        </section>
+
+        <section class="student-projects">
+            <h2 class="animate-on-scroll">Innovative Student Projects</h2>
+            <div class="project-container">
+                <div class="project-item animate-on-scroll">
+                    <h3>Physics</h3>
+                    <p>Students should build a **miniature hydroelectric power plant** to demonstrate the conversion of kinetic energy to electrical energy, complete with a functional circuit and a small turbine. This project teaches principles of fluid dynamics, electromagnetism, and renewable energy.</p>
+                </div>
+                <div class="project-item animate-on-scroll">
+                    <h3>Biology</h3>
+                    <p>Students should create a **functional mini-ecosystem in a sealed jar** (terrarium) to observe and document the principles of biological cycles, such as the carbon and water cycles. This project provides a hands-on understanding of interdependence within an ecosystem.</p>
+                </div>
+                <div class="project-item animate-on-scroll">
+                    <h3>Chemistry</h3>
+                    <p>Students should perform an experiment to **extract essential oils from plants** (e.g., lavender or orange peels) using a simple distillation apparatus. This project teaches principles of separation techniques, organic chemistry, and the properties of different chemical compounds.</p>
+                </div>
+                <div class="project-item animate-on-scroll">
+                    <h3>ICT</h3>
+                    <p>Students should develop a **simple school management application** using HTML, CSS, and JavaScript. The application should include features for tracking student attendance and managing class schedules, demonstrating practical programming and problem-solving skills.</p>
+                </div>
+                <div class="project-item animate-on-scroll">
+                    <h3>Maths</h3>
+                    <p>Students should use mathematical modeling to **design the optimal layout for a new school sports field**. This project requires students to apply geometry, algebra, and trigonometry to real-world problems, such as calculating area and perimeter, and optimizing space.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="student-performance">
+            <h2 class="animate-on-scroll">Our Excellent Results</h2>
+            <p class="animate-on-scroll">We are proud of our students' outstanding performance in national examinations. Our commitment to quality education is reflected in their achievements.</p>
+            <div class="chart-container animate-on-scroll">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="social-media-fixed">
+            <a href="https://www.facebook.com" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/256775312126" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.tiktok.com" target="_blank" class="tiktok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <div class="footer-content">
+            <div class="footer-links">
+                <h4>Main Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Information</h4>
+                <p>Email: kingsolomoncollege-kyatega@gmail.com</p>
+                <p>Tel: 0775312126 / 0706236519</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 King Solomon's College Kyatega. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Mobile Menu Functionality
+function toggleMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenu.classList.toggle('active');
+}
+
+// Image Slideshow (Not used on this page but kept for consistency)
+let slideIndex = 0;
+// Note: You should only run this function on the homepage to avoid errors
+// function showSlides() { ... }
+
+// Animation on Scroll
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        } else {
+            entry.target.classList.remove('visible');
+        }
+    });
+});
+
+document.querySelectorAll('.animate-on-scroll').forEach((el) => observer.observe(el));
+
+// Student Performance Chart (specific to academics.html)
+if (document.getElementById('performanceChart')) {
+    const ctx = document.getElementById('performanceChart').getContext('2d');
+    const performanceChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['2024', '2025'],
+            datasets: [{
+                label: 'First Grades (2024)',
+                data: [95, 0],
+                backgroundColor: 'rgba(0, 0, 255, 0.7)',
+                borderColor: 'rgba(0, 0, 255, 1)',
+                borderWidth: 1
+            }, {
+                label: 'Pass with A, B, and C Grades (2025)',
+                data: [0, 100],
+                backgroundColor: 'rgba(255, 0, 0, 0.7)',
+                borderColor: 'rgba(255, 0, 0, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Percentage of Students (%)'
+                    }
+                }
+            }
+        }
+    });
+}
+        
+    </script>
+</body>
+</html>

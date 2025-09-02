@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Webpage</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+       body {
+    font-family: sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.main-header {
+    background-color: #8098ff;
+    color: #fff;
+    padding: 2em;
+    text-align: center;
+}
+
+.main-content {
+    max-width: 900px;
+    margin: 2em auto;
+    padding: 0 1em;
+}
+
+.intro-section {
+    background-color: #fff;
+    padding: 2em;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2em;
+}
+
+.profile-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.profile-card {
+    background-color: #fff;
+    padding: 1.5em;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 250px;
+}
+
+.profile-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1em;
+}
+
+.main-footer {
+    background-color: #8098ff;
+    color: #fff;
+    text-align: center;
+    padding: 1em;
+    margin-top: 2em;
+}
+.animated-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 5px;
+  background-color: #3498db;
+  color: #fff;
+  text-decoration: none;
+  font-family: sans-serif;
+  font-weight: bold;
+  overflow: hidden; /* This hides the arrow until it's animated */
+  transition: all 0.3s ease;
+}
+
+.animated-button:hover {
+  background-color: #2980b9;
+}
+
+.button-text {
+  transition: transform 0.3s ease;
+}
+
+.arrow-icon {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 12px solid #fff;
+  transition: all 0.3s ease;
+  transform: translateX(100%); /* Hides the arrow to the right initially */
+}
+
+.animated-button:hover .button-text {
+  transform: translateX(-10px); /* Moves text to the left on hover */
+}
+
+.animated-button:hover .arrow-icon {
+  transform: translateX(0); /* Moves arrow into view */
+}
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Our profile</h1>
+        <p>A place for great ideas.</p>
+    </header>
+
+    <main class="main-content">
+        <section class="intro-section">
+            <h2>About Us</h2>
+            <p>This is the ICT project for Senior 3</p>
+        </section>
+
+        <section class="profile-section">
+            <div class="profile-card">
+                <img src="joel.png" alt="Placeholder Profile Image" class="profile-image">
+                <h3>Katongole Joel</h3>
+                <p>
+                    Frontend developer
+               </p>
+            </div>
+            <div class="profile-card">
+                <img src="Andrew.jpg" alt="Placeholder Profile Image" class="profile-image">
+                <h3>
+                Mugisha Andrew 
+              </h3>
+                <p>Graphics designer</p>
+            </div>
+        </section>
+        
+        <center>. 
+        <a href="/" class="animated-button">
+  <span class="button-text">Back to Home</span>
+  <span class="arrow-icon"></span>
+</a>
+        </center>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 My Website. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
